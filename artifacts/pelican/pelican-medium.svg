@@ -1,0 +1,81 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <!-- background -->
+  <rect width="800" height="500" fill="#eaf4fd"/>
+  <line x1="0" y1="436" x2="800" y2="436" stroke="#9aa3b5" stroke-width="4"/>
+  <ellipse cx="350" cy="436" rx="270" ry="9" fill="#00000015"/>
+
+  <!-- rear wheel -->
+  <g stroke="#2b2b2b" fill="none">
+    <circle cx="180" cy="360" r="75" stroke-width="8"/>
+    <circle cx="180" cy="360" r="4" fill="#555" stroke="none"/>
+    <line x1="180" y1="360" x2="180" y2="285" stroke-width="2"/>
+    <line x1="180" y1="360" x2="222" y2="305" stroke-width="2"/>
+    <line x1="180" y1="360" x2="230" y2="330" stroke-width="2"/>
+    <line x1="180" y1="360" x2="180" y2="435" stroke-width="2"/>
+    <line x1="180" y1="360" x2="138" y2="305" stroke-width="2"/>
+    <line x1="180" y1="360" x2="150" y2="330" stroke-width="2"/>
+  </g>
+
+  <!-- front wheel -->
+  <g stroke="#2b2b2b" fill="none">
+    <circle cx="530" cy="360" r="75" stroke-width="8"/>
+    <circle cx="530" cy="360" r="4" fill="#555" stroke="none"/>
+    <line x1="530" y1="360" x2="530" y2="285" stroke-width="2"/>
+    <line x1="530" y1="360" x2="572" y2="305" stroke-width="2"/>
+    <line x1="530" y1="360" x2="578" y2="330" stroke-width="2"/>
+    <line x1="530" y1="360" x2="530" y2="435" stroke-width="2"/>
+    <line x1="530" y1="360" x2="488" y2="305" stroke-width="2"/>
+    <line x1="530" y1="360" x2="452" y2="330" stroke-width="2"/>
+  </g>
+
+  <!-- frame -->
+  <g stroke="#1d3557" stroke-width="7" fill="none" stroke-linecap="round">
+    <line x1="180" y1="360" x2="295" y2="235"/>   <!-- seat tube -->
+    <line x1="295" y1="235" x2="490" y2="250"/>   <!-- top tube -->
+    <line x1="180" y1="360" x2="430" y2="350"/>   <!-- down tube -->
+    <line x1="500" y1="250" x2="530" y2="360"/>   <!-- fork -->
+    <line x1="490" y1="250" x2="548" y2="238"/>   <!-- handlebar -->
+  </g>
+  <circle cx="548" cy="238" r="6" fill="#1d3557"/>
+  <circle cx="490" cy="250" r="6" fill="#1d3557"/>
+  <ellipse cx="300" cy="228" rx="26" ry="9" fill="#333"/>
+  <!-- chain and chainring -->
+  <line x1="180" y1="360" x2="250" y2="350" stroke="#555" stroke-width="2"/>
+  <circle cx="250" cy="350" r="18" fill="#555"/>
+
+  <!-- pelican: body -->
+  <ellipse cx="310" cy="175" rx="62" ry="42" fill="#f8f8f8" stroke="#cfd6e0" stroke-width="3"/>
+  <!-- wing -->
+  <ellipse cx="285" cy="172" rx="50" ry="22" fill="#dfe6ee" stroke="#c0c8d0" stroke-width="2"
+           transform="rotate(-12 285 172)"/>
+  <!-- tail -->
+  <path d="M 255 195 L 220 205 L 250 225 Z" fill="#f8f8f8" stroke="#cfd6e0" stroke-width="2"/>
+
+  <!-- neck, head, beak, pouch -->
+  <circle cx="395" cy="140" r="24" fill="#f8f8f8" stroke="#cfd6e0" stroke-width="2"/>
+  <path d="M 415 128 L 480 148 L 415 164 Z" fill="#ff9f1c" stroke="#d37400" stroke-width="2"/>
+  <path d="M 412 158 Q 458 208 446 180 Q 430 166 412 158 Z" fill="#ffb347" stroke="#d37400" stroke-width="2"/>
+  <circle cx="402" cy="134" r="4.5" fill="#111"/>
+
+  <!-- pelican thigh (static) -->
+  <line x1="300" y1="210" x2="250" y2="350" stroke="#ff9e6d" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- front leg + pedal, rotating -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate"
+                      from="0 250 350" to="360 250 350" dur="1.6s" repeatCount="indefinite"/>
+    <line x1="250" y1="350" x2="250" y2="390" stroke="#ff9e6d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 238 388 L 262 388 L 250 396 Z" fill="#e63946"/>
+    <line x1="236" y1="392" x2="264" y2="392" stroke="#333" stroke-width="5"/>
+  </g>
+
+  <!-- back leg + pedal, rotating 180 deg offset -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate"
+                      from="180 250 350" to="540 250 350" dur="1.6s" repeatCount="indefinite"/>
+    <line x1="250" y1="350" x2="250" y2="308" stroke="#ff9e6d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 238 310 L 262 310 L 250 302 Z" fill="#e63946"/>
+    <line x1="236" y1="310" x2="264" y2="310" stroke="#333" stroke-width="5"/>
+  </g>
+</svg>

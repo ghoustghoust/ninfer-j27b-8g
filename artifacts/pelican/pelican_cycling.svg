@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#bfe3f7"/>
+    <stop offset="1" stop-color="#e9f4fc"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset="1" stop-color="#e9e2d2"/>
+    </linearGradient>
+    <linearGradient id="beakGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f7d9a0"/>
+    <stop offset="1" stop-color="#e8b873"/>
+    </linearGradient>
+    <linearGradient id="pouchGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f2c9a8"/>
+    <stop offset="1" stop-color="#e6ad82"/>
+    </linearGradient>
+    <linearGradient id="wheelGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2b2b2b"/>
+    <stop offset="1" stop-color="#4d4d4d"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="800" height="420" fill="url(#sky)"/>
+  <circle cx="700" cy="60" r="34" fill="#ffd96b"/>
+  <ellipse cx="140" cy="35" rx="70" ry="14" fill="#ffffff" opacity="0.75"/>
+  <ellipse cx="560" cy="28" rx="90" ry="12" fill="#ffffff" opacity="0.7"/>
+
+  <!-- 地面 -->
+  <rect x="0" y="325" width="800" height="95" fill="#c9c4b4"/>
+  <line x1="0" y1="325" x2="800" y2="325" stroke="#8f8a7a" stroke-width="3"/>
+
+  <!-- 阴影 -->
+  <ellipse cx="350" cy="332" rx="215" ry="12" fill="#000000" opacity="0.18"/>
+
+  <!-- ===== 自行车 ===== -->
+  <g stroke="#333333" stroke-width="9" fill="none" stroke-linecap="round">
+    <line x1="240" y1="255" x2="350" y2="255"/>
+    <line x1="350" y1="255" x2="445" y2="135"/>
+    <line x1="350" y1="255" x2="300" y2="130"/>
+    <line x1="300" y1="130" x2="445" y2="135"/>
+    <line x1="445" y1="135" x2="455" y2="180"/>
+    <line x1="455" y1="180" x2="460" y2="255"/>
+  </g>
+
+  <!-- 车把 -->
+  <path d="M455 180 Q 470 150 485 120 Q 495 100 480 92" fill="none" stroke="#333333" stroke-width="7" stroke-linecap="round"/>
+  <path d="M480 92 Q 468 84 452 90" fill="none" stroke="#333333" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="480" cy="92" r="5" fill="#333333"/>
+  <circle cx="452" cy="90" r="5" fill="#333333"/>
+
+  <!-- 车座 -->
+  <ellipse cx="295" cy="125" rx="26" ry="9" fill="#2b2b2b"/>
+  <line x1="295" y1="125" x2="295" y2="140" stroke="#333333" stroke-width="6"/>
+
+  <!-- 后轮 -->
+  <g>
+    <circle cx="240" cy="255" r="75" fill="#ffffff" stroke="#2b2b2b" stroke-width="8"/>
+    <g stroke="#2b2b2b" stroke-width="4" stroke-linecap="round">
+      <line x1="240" y1="255" x2="240" y2="182"/>
+      <line x1="240" y1="255" x2="240" y2="328"/>
+      <line x1="240" y1="255" x2="167" y2="255"/>
+      <line x1="240" y1="255" x2="313" y2="255"/>
+      <line x1="240" y1="255" x2="291" y2="204"/>
+      <line x1="240" y1="255" x2="189" y2="204"/>
+      <line x1="240" y1="255" x2="291" y2="306"/>
+      <line x1="240" y1="255" x2="189" y2="306"/>
+    </g>
+    <circle cx="240" cy="255" r="10" fill="#2b2b2b"/>
+    <animateTransform attributeName="transform" type="rotate" values="0 240 255;360 240 255" dur="1.8s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- 前轮 -->
+  <g>
+    <circle cx="460" cy="255" r="75" fill="#ffffff" stroke="#2b2b2b" stroke-width="8"/>
+    <g stroke="#2b2b2b" stroke-width="4" stroke-linecap="round">
+      <line x1="460" y1="255" x2="460" y2="182"/>
+      <line x1="460" y1="255" x2="460" y2="328"/>
+      <line x1="460" y1="255" x2="387" y2="255"/>
+      <line x1="460" y1="255" x2="533" y2="255"/>
+      <line x1="460" y1="255" x2="511" y2="204"/>
+      <line x1="460" y1="255" x2="409" y2="204"/>
+      <line x1="460" y1="255" x2="511" y2="306"/>
+      <line x1="460" y1="255" x2="409" y2="306"/>
+    </g>
+    <circle cx="460" cy="255" r="10" fill="#2b2b2b"/>
+    <animateTransform attributeName="transform" type="rotate" values="0 460 255;360 460 255" dur="1.8s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- 飞轮与链条 -->
+  <circle cx="350" cy="255" r="14" fill="none" stroke="#555555" stroke-width="4"/>
+  <circle cx="350" cy="255" r="5" fill="#555555"/>
+  <line x1="240" y1="248" x2="338" y2="242" stroke="#777777" stroke-width="3" stroke-dasharray="8 6"/>
+  <line x1="240" y1="262" x2="338" y2="268" stroke="#777777" stroke-width="3" stroke-dasharray="8 6"/>
+
+  <!-- ===== 骑行者：鹈鹕 ===== -->
+  <g>
+    <!-- 身体 -->
+    <ellipse cx="290" cy="105" rx="55" ry="42" fill="url(#bodyGrad)" stroke="#d8d0c0" stroke-width="3"/>
+    <!-- 翅膀 -->
+    <path d="M 245 115 Q 205 135 215 165 Q 230 150 250 140 Q 240 120 245 115 Z" fill="#f3efe6" stroke="#d8d0c0" stroke-width="2.5"/>
+    <path d="M 240 120 Q 225 135 228 152" fill="none" stroke="#d8d0c0" stroke-width="2"/>
+
+    <!-- 颈部 -->
+    <path d="M 325 85 Q 350 55 375 48" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+    <path d="M 325 85 Q 350 55 375 48" fill="none" stroke="#e8e0d0" stroke-width="2.5" opacity="0.5"/>
+
+    <!-- 头部 -->
+    <circle cx="388" cy="46" r="16" fill="#ffffff" stroke="#d8d0c0" stroke-width="2.5"/>
+    <!-- 眼睛 -->
+    <circle cx="382" cy="42" r="3.5" fill="#1a1a1a"/>
+    <circle cx="383.5" cy="41" r="1" fill="#ffffff"/>
+
+    <!-- 鹈鹕大喙与喉囊 -->
+    <path d="M 400 42 L 488 48 Q 493 50 490 56 Q 460 64 430 70 Q 412 72 404 64 Z" fill="url(#beakGrad)" stroke="#c99a5b" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 404 50 Q 408 70 430 74 Q 452 76 470 62 Q 478 56 482 50 Z" fill="url(#pouchGrad)" stroke="#c99a5b" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- 鼻孔 -->
+    <ellipse cx="410" cy="45" rx="2.5" ry="1.5" fill="#8a6a3a"/>
+    <!-- 喉囊褶皱 -->
+    <path d="M 420 62 Q 440 68 458 62" fill="none" stroke="#d8a878" stroke-width="1.5" opacity="0.7"/>
+  </g>
+
+  <!-- ===== 腿部与踏板（蹬踏） ===== -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0 350 255;360 350 255" dur="1.8s" repeatCount="indefinite"/>
+    <!-- 大腿 -->
+    <line x1="295" y1="140" x2="330" y2="215" stroke="#f3efe6" stroke-width="15" stroke-linecap="round"/>
+    <!-- 小腿 -->
+    <line x1="330" y1="215" x2="372" y2="240" stroke="#f3efe6" stroke-width="13" stroke-linecap="round"/>
+    <!-- 脚蹼 -->
+    <g transform="translate(372 240)">
+      <ellipse cx="0" cy="-2" rx="16" ry="9" fill="#f3d9a8" stroke="#c99a5b" stroke-width="2"/>
+      <path d="M -2 -8 L -14 -14 L -18 -8 Z" fill="#f3d9a8" stroke="#c99a5b" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M 2 -8 L 12 -16 L 18 -10 Z" fill="#f3d9a8" stroke="#c99a5b" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M 0 -6 L 4 -18 L 8 -12 Z" fill="#f3d9a8" stroke="#c99a5b" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+    <!-- 曲柄与踏板 -->
+    <line x1="350" y1="255" x2="372" y2="240" stroke="#444444" stroke-width="6" stroke-linecap="round"/>
+    <line x1="364" y1="232" x2="380" y2="248" stroke="#444444" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 底部支点 -->
+  <circle cx="350" cy="255" r="7" fill="#2b2b2b"/>
+</svg>

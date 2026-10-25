@@ -1,0 +1,14 @@
+# 本地大件与隐私内容（不入库）
+models/
+infer-27b-kv-stream-3arch-20261019-r3/
+ninfer-fusion-kvmem-main/
+logs/
+kv-disk-tier/
+__pycache__/
+AGENTS.md
+*.log
+*.pyc
+
+# Python
+*.egg-info/
+.venv/
