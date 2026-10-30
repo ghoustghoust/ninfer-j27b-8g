@@ -607,9 +607,22 @@ def engine_argv():
     return argv
 
 
+def engine_pkg_root():
+    """从引擎 exe 反推引擎包根：exe 在 engines/<arch>/ 下，上退三级。
+    若找不到 runtime/ 目录则继续上溯，兼容其他布局。"""
+    p = Path(str(CFG["engine_exe"])).resolve().parent
+    for _ in range(4):
+        if (p / "runtime").is_dir() or (p / "gateway").is_dir():
+            return p
+        if p.parent == p:
+            break
+        p = p.parent
+    return p
+
+
 def gateway_paths():
-    """从引擎 exe 反推引擎包布局：exe 上两级是包根（engines/<arch>/exe）。"""
-    pkg = Path(str(CFG["engine_exe"])).resolve().parent.parent
+    """引擎包根下的网关与内嵌 python。"""
+    pkg = engine_pkg_root()
     return pkg / "gateway" / "chat_gateway.py", pkg / "runtime" / "python" / "python.exe"
 
 
@@ -1635,7 +1648,7 @@ class App(tk.Tk):
         env = dict(os.environ)
         env.update({str(k): str(v) for k, v in CFG["kv_env"].items()})
         # DLL 搜索路径：引擎包布局 exe=engines/<arch>/，运行库在包根 runtime/
-        pkg_root = Path(str(CFG["engine_exe"])).resolve().parent.parent
+        pkg_root = engine_pkg_root()
         env["PATH"] = (str(pkg_root / "runtime") + os.pathsep
                        + str(ENGINE_DIR) + os.pathsep + str(ENGINE_DIR / "x64") + os.pathsep
                        + env.get("PATH", ""))
@@ -1746,7 +1759,7 @@ class App(tk.Tk):
             port = int(CFG.get("gateway_port", 8081))
             if port_open("127.0.0.1", port):
                 return "网关已在运行（端口 " + str(port) + "）"
-            log_dir = Path(str(CFG["engine_exe"])).resolve().parent.parent / "logs"
+            log_dir = engine_pkg_root() / "logs"
             log_dir.mkdir(parents=True, exist_ok=True)
             gw_log = open(log_dir / "gateway-monitor.log", "ab", buffering=0)
             flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
