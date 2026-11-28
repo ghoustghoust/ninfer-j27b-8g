@@ -25,7 +25,7 @@ Bonsai 2.5 为 PTQ1_0 + 块 64 MTP + 视觉塔的单件制品；旧 Bonsai 2 三
 | CPU / 内存 | Intel Core Ultra 5 225F / 32 GB DDR5 |
 | 系统 | Windows 11（桌面独显直连，无核显分层） |
 | decode | 日常 40~65 tok/s（MTP 投机档），无投机 30~40 tok/s |
-| prefill | ~780 tok/s（8.4K 题面实测） |
+| prefill | ~800~1000 tok/s（32K 档实测） |
 | 上下文 | 32,768（2.5 在 8G 的稳定档；128K 可用但首字更慢） |
 | 输出上限 | 16,384（思考与答案共享） |
 
@@ -63,63 +63,56 @@ DSH 侧适配器（`dsh-j27b-local`）：窗口报 **32,768**、单轮输出 **1
 自研 tkinter 控制台（`j27b控制台.bat` 启动）：档位切换、参数微调（全字段中文提示）、
 启动前自动清占卡进程与磁盘缓存、引擎早退自动询问切档、实时吞吐看板（数据来自引擎 request-log）。
 
-**实时看板**（GPU/CPU/引擎状态/请求级吞吐时间线）：
+**实时看板**（Bonsai 2.5 / 32K / MTP，GPU/CPU/引擎状态/请求级吞吐时间线）：
 
 ![实时看板](screenshots/1-dashboard.png)
 
-**参数页**（顶部为模型库中英对照速查，双击换件；下方全参数可微调）：
+**参数页**（模型库仅 Bonsai 2.5 单件，三档共用；下方参数可微调）：
 
 ![参数页](screenshots/2-param.png)
 
-**一键测速页**：
+**一键测速页**（默认 32K 冒烟）：
 
 ![一键测速](screenshots/3-speed.png)
 
-## 鹈鹕测试（Generate an SVG of a pelican riding a bicycle）
+## Bonsai 2.5 实测（本机 32K 档）
 
-经典 agent 压力测试：模型需理解生物特征、自行车结构并输出可运行的动效 SVG。
+| 场景 | 结果 |
+|---|---|
+| 短问答（约 1K 题面） | **63.7 tok/s** |
+| 28K 长题面 | 39.8 tok/s，首字 33.5 s |
+| 真实图片反推 | 基线 9.7 s / 57 tok/s；应用内 10.7 s / 52.8 tok/s |
+| 编排 + 2 次词库工具调用 | 最终生成 59.9 tok/s |
+| 视觉开启后的 2K 文本 | 45 tok/s |
+| 启动 / 显存 | 权重约 8 s；运行约 7.6 GB |
 
-**MTP 速档 × medium（思考 5,134 tok，143 s，51.7 t/s）——用户 DSH 实跑，车轮/腿部带动效：**
+旧 Bonsai 2 的鹈鹕测试产物保留在 `artifacts/pelican/`，仅供历史对照，主口径以 2.5 为准。
 
-![cycling](artifacts/pelican/pelican-cycling.gif)
-
-**MTP 速档 × xhigh + 思考预算 8,192（思考 8,217 tok 封顶，217 s，50.3 t/s）——静态精修风：**
-
-![xhigh](artifacts/pelican/pelican-xhigh-budget.png)
-
-**MTP 速档 × medium 对照组（261 s 版本之前的 API 跑法，4 帧动效）：**
-
-![medium](artifacts/pelican/pelican-medium.gif)
-
-### 测试矩阵与两个关键发现
-
-| 组 | 耗时 | decode | 思考 tok | 产出 |
-|---|---|---|---|---|
-| MTP × medium | 143 s | 51.7 | 5,134 | ✅ SVG 完整（48 元素，带动效） |
-| MTP × xhigh（输出 16K） | 348 s | 47.9 | **16,384 吃光** | ❌ 答案 0 字节 |
-| MTP × xhigh（输出 65K） | 25 min | 42.5 | **65,536 吃光** | ❌ 答案 0 字节 |
-| stable × medium | 261 s | 27.7 | 5,400 | ✅ SVG 完整 |
-| stable × xhigh | 601 s | 27.3 | **16,384 吃光** | ❌ 答案 0 字节 |
-| **MTP × xhigh + 思考预算** | **217 s** | **50.3** | 8,217（封顶） | ✅ SVG 完整（61 元素） |
-
-1. **xhigh 思考链不收敛**：不给思考预算时 65K 输出也能被思考全部吃光（与档位无关），
-   `--default-thinking-budget 8192` 是必需护栏；
-2. **8K 池扛住 40K+ 深思考**：引擎日志 `span=630 resident=120` 证明缺页拉回正常工作，
-   全程无崩溃无静默错，代价是深上下文时换页使 decode 降至 ~16 t/s。
-
-## 已知坑速查（详见 docs/）
+## 已知坑速查
 
 | 症状 | 根因 | 处方 |
 |---|---|---|
-| 模型答"收到空消息" | KV 池过小触发网关分段摘要 | 池 ≥29,440（DSH 固定开销 ~6.3K） |
-| 读取本地引擎流失败 terminated | 思考预算=输出预算死锁 / 窗口<题面换页慢 | 输出 16,384 + WINDOW 拉满 |
-| xhigh 答案 0 字节 | 思考链吃光输出 | `--default-thinking-budget` |
-| 项目悄悄膨胀上百 GB | 磁盘 KV 层按件累积 | 已移除该层；启动器自动清残留 |
-| 引擎秒退日志空白 | 模型件路径不存在 | 监控台探测行会列库内可选项 |
+| 视觉启动失败 / 图片请求 429 | overlay 编码窗口要额外设备 KV | `--vision-residency overlay --vision-max-merged 128`，pool 用 11264；256 merged 在 8G 起不来 |
+| 128K 首字分钟级、262K 不可用 | 8G 卡 + host 分页的物理上限 | 日常固定 32K；长文用 128K 并接受慢首字 |
+| 超池后答案看着合理但错 | `NINFER_KV_RETRIEVE` 被显式设为 0 | 留空（自动检索预算），不要设 0 |
+| xhigh 答案 0 字节 | 思考链吃光输出 | `--default-thinking-budget` 护栏 + 输出 16384 |
+| 模型件路径不存在 | 旧 Bonsai 2 三件已移除 | 只放 `Bonsai-2.5-27B-Uncensored.ninfer`；监控台探测行会列库内件 |
+| 引擎秒退/路径乱码 | 中文或错误路径 | 引擎、模型与日志路径保持 ASCII |
+| 桌面占卡导致启动被拒 | 8G 余量仅几百 MiB | 关闭占显存程序；PromptHub 会自动降 pool 重试 |
 
 ## 目录索引
 
 见 [INDEX.md](INDEX.md)。
+
+
+## PromptHub 本地接入
+
+同一套 NInfer + Bonsai 2.5 已内置到 PromptHub（`G:\program.prompt-forge`）：
+文本/图片反推、知识包、系统提示、词库工具与 Skill 草稿均走本地 32K 引擎。
+
+- 引擎：`G:\program.prompt-forge\local-engine\engines\sm120a\infer-serve.exe`
+- 模型：`G:\program.prompt-forge\models\Bonsai-2.5-27B-Uncensored.ninfer`
+- 配置：`%APPDATA%\PromptHub\config\local-llama.json`（32K / host KV 16384 / pool 11264 / vision overlay 128）
 
 ## License / 版权
 
