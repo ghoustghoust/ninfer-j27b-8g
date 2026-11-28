@@ -46,7 +46,7 @@ print("tree:", t["sha"][:12])
 
 # 3) commit（空仓库无 parent）
 c = api(f"{API}/commits", {
-    "message": "Bonsai 27B (j27b) x ninfer KVMem on RTX 5060 Ti 8G: full deploy, 4 tiers, monitor console, pelican benchmarks",
+    "message": "Bonsai 2.5 27B (j27b) x ninfer KVMem on RTX 5060 Ti 8G: migrate to single 2.5 artifact, 3 tiers, monitor console, pelican benchmarks",
     "tree": t["sha"],
     "parents": [],
 })

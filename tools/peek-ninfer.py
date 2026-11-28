@@ -41,9 +41,7 @@ def meta(fn):
     except Exception as e:
         return {"_err": str(e)}
 
-for fn in (r"models/models/bonsai2_27b_ternary_ptq1_native_mtp.ninfer",
-           r"models/models/heretic-27b-ptq1-mtponly.ninfer",
-           r"models/models/bonsai2_27b_ptq1_native_mtp_vision.ninfer"):
+for fn in (r"models/models/Bonsai-2.5-27B-Uncensored.ninfer",):
     print("=" * 20, fn)
     with open(fn, 'rb') as f:
         head = f.read(262144)

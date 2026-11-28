@@ -126,19 +126,19 @@ DEFAULT_CONFIG = {
     "stats_port": 8095,
     "model_id": "swift-1.5-qwen3.8-27b-xxs",
     # 上下文 / KV
-    "max_context": 262144,
-    "kv_capacity": 40960,
-    "kv_dtype": "k8v4",
+    "max_context": 32768,
+    "kv_capacity": 11264,
+    "kv_dtype": "rk2v4-e8",
     "host_kv_mib": 16384,
     "prefill_chunk": 1024,
     # 位置外推：--max-context 超过模型原生窗口(NATIVE_CTX)时必须开
     "rope_yarn": False,
     # 推测解码（spec 为空 = 关闭）
-    "spec": "dflash2",
-    "draft_tokens": 7,
-    "lm_head_draft": True,
+    "spec": "mtp",
+    "draft_tokens": 1,
+    "lm_head_draft": False,
     # 生成 / 调度
-    "default_max_tokens": 32768,
+    "default_max_tokens": 16384,
     "max_concurrency": 1,
     "max_shared_prefixes": 0,
     # 采样
@@ -174,7 +174,7 @@ DEFAULT_CONFIG = {
 # 界面展示用的字段元数据：(key, 中文标签, 类型, 提示)
 CFG_FIELDS = [
     ("engine_exe",        "引擎 exe",        "path", "引擎可执行文件路径（换 arch 构建时改这里）"),
-    ("model",             "模型 .ninfer",     "path", "模型制品路径（本机件：bonsai2_27b PTQ1）"),
+    ("model",             "模型 .ninfer",     "path", "模型制品路径（本机件：Bonsai-2.5-27B-Uncensored.ninfer）"),
     ("host",              "监听地址",         "str",  "127.0.0.1=仅本机"),
     ("port",              "服务端口",         "int",  "引擎直连口；DSH 走网关口，一般不动"),
     ("stats_port",        "统计端口",         "int",  "本监控台吞吐页数据源；不能与服务端口相同"),
@@ -1171,15 +1171,9 @@ class App(tk.Tk):
         # ── 模型库速查（置顶：在"模型 .ninfer"路径字段所在分组上方）──────────
         # (件名, 中英对照, 用途)
         MODEL_CATALOG = [
-            ("bonsai2_27b_ternary_ptq1_native_mtp.ninfer",
-             "bonsai2 原版 ternary（Qwen3.5 27B 三元 PTQ1 + MTP 头）",
-             "日常主力，最快档默认件"),
-            ("heretic-27b-ptq1-mtponly.ninfer",
-             "heretic 无审查版（同架构同量化微调件）",
-             "敏感/创作题材不拒绝；速度与原版一致"),
-            ("bonsai2_27b_ptq1_native_mtp_vision.ninfer",
-             "bonsai2 视觉版（+27 层视觉塔，可读图）",
-             "发截图/图片提问；需配合 --vision --vision-residency cpu"),
+            ("Bonsai-2.5-27B-Uncensored.ninfer",
+             "Bonsai 2.5 27B 无审查（PTQ1 + 块 64 MTP + 视觉塔）",
+             "所有档位共用；读图用 vision 档"),
         ]
         if list_library_models():
             mlf = ttk.LabelFrame(inner, text="模型库（双击行选用 → 写入下方「模型 .ninfer」）")
